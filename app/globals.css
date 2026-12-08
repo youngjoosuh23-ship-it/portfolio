@@ -5,6 +5,40 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* Site palette: use as text-fg, border-line, bg-panel, ... */
+@theme {
+  /* text, strongest to quietest */
+  --color-fg: #eaf1f8;
+  --color-card-title: #dce8f2;
+  --color-prose: #c9d9e6;
+  --color-muted: #7c97b0;
+  --color-steel: #6e8cad;
+  --color-steel-dim: #4d6f8a;
+  --color-faint: #51687d;
+  --color-dim: #3a4b5c;
+  --color-ghost: #2c3947;
+
+  /* lines */
+  --color-line: #1a2129;
+  --color-line-faint: #11161b;
+
+  /* section colors */
+  --color-accent: #ff6347;
+  --color-accent-hover: #ff8569;
+  --color-blog: #4682b4;
+  --color-work: #b0c4de;
+
+  /* project detail panels */
+  --color-panel: #14171c;
+  --color-panel-raised: #191c21;
+  --color-panel-line: #232830;
+  --color-panel-fg: #e7eef5;
+  --color-panel-sub: #a0b0c0;
+  --color-panel-muted: #6e7e90;
+  --color-ok: #10b981;
+  --color-bad: #ef4444;
+}
+
 * { box-sizing: border-box; }
 
 html, body { height: 100%; scrollbar-width: none; }

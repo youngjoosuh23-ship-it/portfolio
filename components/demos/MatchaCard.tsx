@@ -7,8 +7,7 @@ import { Button } from '@/vendor/stageshow/kit/controls'
 import { Roll } from '@/vendor/stageshow/kit/motion'
 import { Stage } from '@/vendor/stageshow/kit/stage'
 import type { Act } from '@/vendor/stageshow/kit/act'
-import type { Lang } from '@/lib/projects'
-import { useLang } from '@/components/LangProvider'
+import type { Lang } from '@/lib/i18n'
 import './matcha-card.css'
 
 // Matcha's project card thumbnail: the app's map, full bleed, with the
@@ -77,7 +76,8 @@ async function script(a: Act<S>) {
   await a.wait(300)
 }
 
-export function MatchaCard({ lang = 'ko' }: { lang?: Lang }) {
+// The card passes the site's current language
+export default function MatchaCard({ lang = 'ko' }: { lang?: Lang }) {
   const t = T[lang]
   return (
     <Stage<S> width={400} height={200} initial={initial} poster={POSTER} script={script} cursor={{ at: { x: 120, y: 44 }, style: 'touch' }} className="mc">
@@ -149,10 +149,4 @@ function MapGround() {
       </g>
     </svg>
   )
-}
-
-// The card thumbnail, in the site's current language
-export default function MatchaCardLocalized() {
-  const { lang } = useLang()
-  return <MatchaCard lang={lang} />
 }

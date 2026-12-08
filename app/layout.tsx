@@ -6,6 +6,13 @@ import "./globals.css";
 import { LangProvider } from "@/components/LangProvider";
 import LangToggle from "@/components/LangToggle";
 
+const navLinks = [
+  { href: "/", label: "HOME" },
+  { href: "/blog", label: "BLOG" },
+  { href: "/briefing", label: "BRIEFING" },
+  { href: "/study", label: "STUDY" },
+];
+
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -48,30 +55,26 @@ export default function RootLayout({
         <LangProvider>
           {/* Nav */}
           <nav
-            className="sticky top-0 z-50 border-b"
+            className="sticky top-0 z-50 border-b border-line"
             style={{
-              borderColor: "#1a2129",
               backgroundColor: "rgba(0,0,0,0.85)",
               backdropFilter: "blur(8px)",
             }}
           >
             <div className="max-w-7xl mx-auto px-6 h-10 flex items-center justify-between">
               <div className="flex items-center gap-5">
-                <Link href="/" className="font-mono text-xs tracking-[0.3em] transition-colors hover:text-[#eaf1f8]" style={{ color: "#7c97b0" }}>
-                  HOME
-                </Link>
-                <Link href="/blog" className="font-mono text-xs tracking-[0.3em] transition-colors hover:text-[#eaf1f8]" style={{ color: "#7c97b0" }}>
-                  BLOG
-                </Link>
-                <Link href="/briefing" className="font-mono text-xs tracking-[0.3em] transition-colors hover:text-[#eaf1f8]" style={{ color: "#7c97b0" }}>
-                  BRIEFING
-                </Link>
-                <Link href="/study" className="font-mono text-xs tracking-[0.3em] transition-colors hover:text-[#eaf1f8]" style={{ color: "#7c97b0" }}>
-                  STUDY
-                </Link>
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="font-mono text-xs tracking-[0.3em] transition-colors text-muted hover:text-fg"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
               </div>
               <div className="flex items-center gap-4">
-                <span className="font-mono text-[10px] tracking-widest" style={{ color: "#3a4b5c" }}>
+                <span className="font-mono text-[10px] tracking-widest text-dim">
                   THE_ARCHIVE — v1.0
                 </span>
                 <LangToggle />

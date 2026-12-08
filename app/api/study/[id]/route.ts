@@ -1,29 +1,16 @@
-import { NextResponse } from "next/server";
 import { updateStudyNote, deleteStudyNote } from "@/lib/study";
+import { missingText, readText, respond } from "@/lib/api";
 
-export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
+type Params = { params: Promise<{ id: string }> };
+
+export async function PATCH(request: Request, { params }: Params) {
   const { id } = await params;
-  const { text } = await request.json();
-
-  if (typeof text !== "string" || !text.trim()) {
-    return NextResponse.json({ error: "text is required" }, { status: 400 });
-  }
-
-  try {
-    updateStudyNote(id, text.trim());
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    return NextResponse.json({ error: String(err) }, { status: 500 });
-  }
+  const text = await readText(request);
+  if (!text) return missingText();
+  return respond(() => updateStudyNote(id, text));
 }
 
-export async function DELETE(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function DELETE(_request: Request, { params }: Params) {
   const { id } = await params;
-
-  try {
-    deleteStudyNote(id);
-    return NextResponse.json({ ok: true });
-  } catch (err) {
-    return NextResponse.json({ error: String(err) }, { status: 500 });
-  }
+  return respond(() => deleteStudyNote(id));
 }

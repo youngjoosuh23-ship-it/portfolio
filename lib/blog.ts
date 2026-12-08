@@ -3,7 +3,7 @@ import path from "path";
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
 
-export type Lang = "ko" | "en";
+import type { Lang } from "./i18n";
 
 export type PostMetadata = {
   title: string;
@@ -12,8 +12,6 @@ export type PostMetadata = {
   image?: string;
   category?: string; // "briefing" = daily briefing; omitted = regular blog post
 };
-
-export type Post = PostMetadata & { slug: string };
 
 export type BilingualPost = {
   slug: string;
@@ -43,17 +41,6 @@ export async function importPost(slug: string, lang: Lang) {
   };
 }
 
-export async function getAllPosts(lang: Lang): Promise<Post[]> {
-  const slugs = getPostSlugs();
-  const posts = await Promise.all(
-    slugs.map(async (slug) => {
-      const { metadata } = await importPost(slug, lang);
-      return { ...metadata, slug };
-    })
-  );
-  return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
-}
-
 export async function getAllPostsBilingual(): Promise<BilingualPost[]> {
   const slugs = getPostSlugs();
   const posts = await Promise.all(
@@ -70,4 +57,15 @@ export async function getAllPostsBilingual(): Promise<BilingualPost[]> {
     })
   );
   return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+const isBriefing = (post: BilingualPost) => post.category === "briefing";
+
+// Regular posts, for /blog and the home page; briefings have their own page.
+export async function getBlogPosts(): Promise<BilingualPost[]> {
+  return (await getAllPostsBilingual()).filter((post) => !isBriefing(post));
+}
+
+export async function getBriefingPosts(): Promise<BilingualPost[]> {
+  return (await getAllPostsBilingual()).filter(isBriefing);
 }

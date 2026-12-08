@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import type { Lang } from "@/lib/projects";
+import type { Lang } from "@/lib/i18n";
 
 type LangCtxType = {
   lang: Lang;

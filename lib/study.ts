@@ -10,6 +10,9 @@ export type StudyNote = {
   updatedAt?: string;
 };
 
+// Today as YYYY-MM-DD
+const today = () => new Date().toISOString().slice(0, 10);
+
 function readAll(): StudyNote[] {
   return JSON.parse(fs.readFileSync(STUDY_FILE, "utf-8"));
 }
@@ -25,7 +28,7 @@ export function getAllStudyNotes(): StudyNote[] {
 // Same flow as writing a blog post: edit locally, then `git push` to publish.
 export function addStudyNote(text: string): void {
   const notes = readAll();
-  notes.push({ id: Date.now().toString(36), text, date: new Date().toISOString().slice(0, 10) });
+  notes.push({ id: Date.now().toString(36), text, date: today() });
   writeAll(notes);
 }
 
@@ -34,7 +37,7 @@ export function updateStudyNote(id: string, text: string): void {
   const note = notes.find((n) => n.id === id);
   if (!note) throw new Error("note not found");
   note.text = text;
-  note.updatedAt = new Date().toISOString().slice(0, 10);
+  note.updatedAt = today();
   writeAll(notes);
 }
 

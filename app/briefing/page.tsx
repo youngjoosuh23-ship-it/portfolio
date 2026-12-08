@@ -1,8 +1,8 @@
-import { getAllPostsBilingual } from "@/lib/blog";
+import { getBriefingPosts } from "@/lib/blog";
 import BlogList from "@/components/BlogList";
 
 export default async function BriefingPage() {
-  const posts = (await getAllPostsBilingual()).filter((p) => p.category === "briefing");
+  const posts = await getBriefingPosts();
   return (
     <BlogList
       posts={posts}

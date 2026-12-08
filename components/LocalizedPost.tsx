@@ -4,6 +4,18 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { useLang } from "@/components/LangProvider";
 
+// The post's title and date; over a cover image the date takes a lighter ink.
+function TitleBlock({ title, date, overImage }: { title: string; date: string; overImage?: boolean }) {
+  return (
+    <>
+      <h1 className="font-mono text-3xl md:text-4xl font-bold tracking-tight mb-2 text-fg">{title}</h1>
+      <span className={`font-mono text-[11px] tracking-widest ${overImage ? "text-[#cddbe8]" : "text-faint"}`}>
+        {date}
+      </span>
+    </>
+  );
+}
+
 export default function LocalizedPost({
   koTitle,
   enTitle,
@@ -43,32 +55,16 @@ export default function LocalizedPost({
             }}
           />
           <div className="absolute inset-x-0 bottom-0 p-6">
-            <h1
-              className="font-mono text-3xl md:text-4xl font-bold tracking-tight mb-2"
-              style={{ color: "#eaf1f8" }}
-            >
-              {title}
-            </h1>
-            <span className="font-mono text-[11px] tracking-widest" style={{ color: "#cddbe8" }}>
-              {date}
-            </span>
+            <TitleBlock title={title} date={date} overImage />
           </div>
         </div>
       ) : (
         <header>
-          <h1
-            className="font-mono text-3xl md:text-4xl font-bold tracking-tight mb-2"
-            style={{ color: "#eaf1f8" }}
-          >
-            {title}
-          </h1>
-          <span className="font-mono text-[11px] tracking-widest" style={{ color: "#51687d" }}>
-            {date}
-          </span>
+          <TitleBlock title={title} date={date} />
         </header>
       )}
 
-      <article className="[&_img]:max-w-full [&_img]:h-auto [&_img]:box-border [&_img]:rounded-xl [&_img]:border [&_img]:border-[#1a2129] [&_img]:bg-[#0c0c0e] [&_img]:p-2 [&_img]:shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+      <article className="[&_img]:max-w-full [&_img]:h-auto [&_img]:box-border [&_img]:rounded-xl [&_img]:border [&_img]:border-line [&_img]:bg-[#0c0c0e] [&_img]:p-2 [&_img]:shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
         {lang === "en" ? en : ko}
       </article>
     </div>

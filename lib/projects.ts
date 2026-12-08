@@ -1,9 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-export type Lang = "ko" | "en";
-
-export type L = { ko: string; en: string };
+import type { L } from "./i18n";
 
 export type KPI = {
   label: L;

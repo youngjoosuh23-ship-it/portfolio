@@ -10,8 +10,7 @@ import { Meter } from '@/vendor/stageshow/kit/parts/Meter'
 import { Spinner } from '@/vendor/stageshow/kit/parts/Spinner'
 import { Stage } from '@/vendor/stageshow/kit/stage'
 import type { Act } from '@/vendor/stageshow/kit/act'
-import type { Lang } from '@/lib/projects'
-import { useLang } from '@/components/LangProvider'
+import type { Lang } from '@/lib/i18n'
 import './cc-card.css'
 
 // Career Copilot's project card thumbnail. A cream web app in a browser
@@ -76,7 +75,8 @@ async function script(a: Act<S>) {
   await a.wait(300)
 }
 
-export function CareerCopilotCard({ lang = 'ko' }: { lang?: Lang }) {
+// The card passes the site's current language
+export default function CareerCopilotCard({ lang = 'ko' }: { lang?: Lang }) {
   const t = T[lang]
   return (
     <Stage<S>
@@ -162,10 +162,4 @@ export function CareerCopilotCard({ lang = 'ko' }: { lang?: Lang }) {
       )}
     </Stage>
   )
-}
-
-// The card thumbnail, in the site's current language
-export default function CareerCopilotCardLocalized() {
-  const { lang } = useLang()
-  return <CareerCopilotCard lang={lang} />
 }

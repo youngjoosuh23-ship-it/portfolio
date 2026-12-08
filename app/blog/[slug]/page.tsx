@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getPostSlugs, importPost } from "@/lib/blog";
 import LocalizedPost from "@/components/LocalizedPost";
 import BackLink from "@/components/BackLink";
+import PageMain from "@/components/ui/PageMain";
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -26,7 +27,7 @@ export default async function BlogPostPage({
   ]);
 
   return (
-    <main className="px-6 py-8 max-w-3xl mx-auto w-full min-h-[calc(100vh-2.5rem)] flex flex-col gap-8">
+    <PageMain width="3xl">
       <BackLink fallbackHref={koMeta.category === "briefing" ? "/briefing" : "/blog"} label="← BACK" />
 
       <LocalizedPost
@@ -37,6 +38,6 @@ export default async function BlogPostPage({
         ko={<PostKo />}
         en={<PostEn />}
       />
-    </main>
+    </PageMain>
   );
 }

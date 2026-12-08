@@ -8,11 +8,7 @@ export default function LangToggle() {
   return (
     <button
       onClick={toggle}
-      className="font-mono text-[10px] tracking-widest px-2 py-1 rounded-sm border transition-colors"
-      style={{
-        color: "#7c97b0",
-        borderColor: "#1a2129",
-      }}
+      className="font-mono text-[10px] tracking-widest px-2 py-1 rounded-sm border transition-colors text-muted border-line"
     >
       {lang === "ko" ? "KO" : "EN"} ⇄
     </button>

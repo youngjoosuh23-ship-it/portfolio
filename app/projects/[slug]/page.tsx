@@ -29,8 +29,7 @@ export default async function ProjectPage({
       {/* Back nav */}
       <Link
         href="/"
-        className="inline-flex items-center gap-2 font-mono text-xs transition-colors mb-10 hover:text-[#eaf1f8]"
-        style={{ color: "#7c97b0" }}
+        className="inline-flex items-center gap-2 font-mono text-xs transition-colors mb-10 text-muted hover:text-fg"
       >
         ← HOME
       </Link>
@@ -40,19 +39,19 @@ export default async function ProjectPage({
         <div className="flex items-center gap-3 mb-3">
           {project.index && (
             <>
-              <span className="font-mono text-[11px] tracking-wider" style={{ color: "#6e8cad" }}>
+              <span className="font-mono text-[11px] tracking-wider text-steel">
                 {project.index}
               </span>
-              <span className="font-mono text-[11px]" style={{ color: "#3a4b5c" }}>/</span>
+              <span className="font-mono text-[11px] text-dim">/</span>
             </>
           )}
-          <span className="font-mono text-[11px]" style={{ color: "#6e8cad" }}>{project.year}</span>
+          <span className="font-mono text-[11px] text-steel">{project.year}</span>
         </div>
 
-        <h1 className="font-mono text-3xl md:text-4xl font-bold mb-2" style={{ color: "#eaf1f8" }}>
+        <h1 className="font-mono text-3xl md:text-4xl font-bold mb-2 text-fg">
           {project.title}
         </h1>
-        <p className="font-mono text-sm mb-5" style={{ color: "#4d6f8a" }}>
+        <p className="font-mono text-sm mb-5 text-steel-dim">
           <LocalizedText text={project.subtitle} />
         </p>
 
@@ -60,15 +59,14 @@ export default async function ProjectPage({
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="font-mono text-[11px] rounded-sm px-2 py-0.5"
-              style={{ color: "#6e8cad", border: "1px solid #1a2129" }}
+              className="font-mono text-[11px] rounded-sm px-2 py-0.5 text-steel border border-line"
             >
               {tag}
             </span>
           ))}
         </div>
 
-        <div className="mt-6 h-px" style={{ backgroundColor: "#11161b" }} />
+        <div className="mt-6 h-px bg-line-faint" />
       </header>
 
       {/* Detail tabs */}
