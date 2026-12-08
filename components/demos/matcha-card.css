@@ -1,0 +1,199 @@
+/* Matcha card thumbnail. Every rule is scoped under .mc. */
+.mc {
+  /* The product's look: a pale sage map, frosted white surfaces, deep
+     green ink, matcha green for the action */
+  & .ss-stage {
+    --mc-ink: #263222;
+    --mc-ink-2: #5c6b56;
+    --mc-green: #3f5a35;
+    --mc-matcha: #6f9e52;
+    --mc-glass: rgb(255 255 255 / 0.72);
+    --mc-edge: rgb(255 255 255 / 0.85);
+    --gutter: 14px;
+    overflow: hidden;
+    background: #dedcd0;
+  }
+
+  .mc-map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The app's own top bar, floating on the map */
+  .mc-top {
+    position: absolute;
+    top: var(--gutter);
+    left: var(--gutter);
+    right: var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mc-brand,
+  .mc-icon {
+    display: inline-flex;
+    align-items: center;
+    background: var(--mc-glass);
+    box-shadow: inset 0 0 0 1px var(--mc-edge), 0 2px 8px rgb(38 50 34 / 0.12);
+    backdrop-filter: blur(10px);
+  }
+
+  .mc-brand {
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--mc-ink);
+  }
+
+  .mc-icons {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mc-icon {
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 14px;
+    color: var(--mc-ink-2);
+  }
+
+  .mc-me {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 6px;
+    background: var(--mc-matcha);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 9px rgb(111 158 82 / 0.22);
+  }
+
+  /* A person checked in nearby: a frosted disc with their name */
+  .mc-pin {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    border-radius: 18px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mc-ink);
+    box-shadow: inset 0 0 0 1.5px var(--mc-edge), 0 3px 10px rgb(38 50 34 / 0.16);
+    transform: translate(-50%, -50%);
+    transition: transform 260ms cubic-bezier(0.3, 0.75, 0.1, 1), box-shadow 200ms ease;
+    will-change: transform;
+  }
+
+  .mc-pin[data-picked] {
+    transform: translate(-50%, -50%) scale(1.18);
+    box-shadow: inset 0 0 0 2px #fff, 0 6px 16px rgb(38 50 34 / 0.26);
+  }
+
+  [data-tone='rose'] { background: #f2d5cf; }
+  [data-tone='sage'] { background: #cfe2bf; }
+  [data-tone='lilac'] { background: #ddd7ee; }
+  [data-tone='peach'] { background: #f2dcc7; }
+
+  /* The person's sheet: rises from the bottom edge, whole */
+  .mc-sheet {
+    position: absolute;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    height: 58px;
+    padding: 0 12px 0 11px;
+    border-radius: 18px;
+    background: rgb(255 255 255 / 0.86);
+    box-shadow: inset 0 0 0 1px var(--mc-edge), 0 8px 24px rgb(38 50 34 / 0.18);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transform: translateY(calc(100% + var(--gutter) + 8px));
+    transition: transform 500ms cubic-bezier(0.3, 0.75, 0.1, 1), opacity 200ms ease 60ms;
+    will-change: transform;
+  }
+
+  .mc-sheet[data-on] {
+    opacity: 1;
+    transform: none;
+    transition: transform 500ms cubic-bezier(0.3, 0.75, 0.1, 1), opacity 160ms ease;
+  }
+
+  .mc-avatar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mc-ink);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .mc-who {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .mc-name {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--mc-ink);
+  }
+
+  .mc-tag {
+    padding: 2px 7px;
+    border-radius: 9px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--mc-ink-2);
+    background: rgb(63 90 53 / 0.09);
+  }
+
+  .mc-dist {
+    font-size: 11.5px;
+    color: var(--mc-ink-2);
+  }
+
+  /* One button through three states: request, sent (quiet), accepted (green) */
+  .mc-request {
+    --ss-button-pad: 14px;
+    --ss-button-pad-icon: 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: #fff;
+    background: var(--mc-green);
+    box-shadow: none;
+    transition: background-color 220ms ease, color 220ms ease, padding 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mc-request[data-req='sent'] {
+    color: var(--mc-green);
+    background: rgb(63 90 53 / 0.12);
+  }
+
+  .mc-request[data-req='accepted'] {
+    color: #fff;
+    background: var(--mc-matcha);
+  }
+}

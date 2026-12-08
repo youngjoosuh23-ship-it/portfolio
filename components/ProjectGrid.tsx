@@ -4,10 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Fragment, useEffect, useRef } from "react";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { Project } from "@/lib/projects";
 import type { BilingualPost } from "@/lib/blog";
 import { useLang } from "@/components/LangProvider";
+import CareerCopilotCard from "@/components/demos/CareerCopilotCard";
+import MatchaCard from "@/components/demos/MatchaCard";
 
 const typeColor: Record<Project["type"], string> = {
   ai: "#ff6347",
@@ -35,10 +37,17 @@ const blogText = {
 
 const spring = { type: "spring", stiffness: 380, damping: 22 } as const;
 
+// Animated product demos shown in place of the screenshot, one per project
+const demos: Partial<Record<string, ComponentType>> = {
+  "career-copilot": CareerCopilotCard,
+  matcha: MatchaCard,
+};
+
 // ── single card ──────────────────────────────────────────────
 function ProjectCard({ project }: { project: Project }) {
   const color = typeColor[project.type];
   const { lang } = useLang();
+  const Demo = demos[project.slug];
 
   return (
     <motion.div
@@ -64,8 +73,12 @@ function ProjectCard({ project }: { project: Project }) {
           }}
           transition={spring}
         >
-          {/* image preview */}
-          {project.image && (
+          {/* animated demo, or the image preview */}
+          {Demo ? (
+            <div className="relative w-full" aria-hidden>
+              <Demo />
+            </div>
+          ) : project.image && (
             <div className="relative w-full overflow-hidden" style={{ height: 130 }}>
               <Image
                 src={project.image}
